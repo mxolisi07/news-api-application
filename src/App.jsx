@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
-import { TopStories } from './categories/TopStories';
-import NavBar from './components/Navbar'
+import { TopStories } from './components/categories/TopStories';
+import NavBar from './components/Navbar/Navbar'
 
 function App() {
   const [news, setNews] = useState([])
