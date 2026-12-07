@@ -2,6 +2,9 @@
   display: grid;
   gap: 20px;
   padding: 20px;
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
 }
 
 .story-container {
@@ -10,8 +13,6 @@
     grid-template-rows: repeat(1fr, 1fr);
     gap: 20px;
     border: 1px solid red;
-    align-items: center;
-    align-content: center;
 }
 
 .story-image img {

@@ -5,7 +5,8 @@ export function TopStories({ story }) {
     //     return null
     // }
 
-    const publishedDate = story.datePublished ? new Date(story.datePublished).toLocaleDateString() : "Unknown date"
+    const publishedDate = story.datePublished ? 
+    new Date(story.datePublished).toLocaleDateString() : "Unknown date"
 
   return (
     <article className="top-stories">

@@ -1,6 +1,30 @@
 .navbar-container {
     display: flex;
     justify-content: space-between;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3977b9;
+    text-decoration: none;
+    text-align: center;
+    gap:5px;
+}
+
+.logo-subtitle {
+    font-size: 14px;
+    color: #3977b9;
+    text-decoration: none;
+    text-align: center;
+}
+
+.nav-links-container {
+    display: flex;
+    justify-content: center;
 }
 
 .nav-links {
@@ -20,4 +44,43 @@
 
 .nav-links a:hover {
     color: #3977b9;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    height: 20px;
+    margin-top: -5px;
+}
+
+.search-container li {
+    list-style: none;
+}
+
+.search-container input {
+    padding: 5px;
+    text-align: center;
+    height: 17px;
+    margin-top: 10px;
+}
+
+.search-container button {
+    /* padding: 5px 5px; */
+    padding-top: 3px;
+    padding-bottom: 8px;
+    background-color: #798899;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.search-icon {
+    align-items: center;
+    margin-top: 2px;
+    /* padding-top: 20px; */
 }
