@@ -1,16 +1,38 @@
 import './Navbar.css'
+import { useState } from 'react'
 import { Search4 } from 'reicon-react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 
 export default function NavBar() {
-    
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [term, setTerm] = useState('')
+  const navigate = useNavigate()
+
+  const handleSearch = (e) => {
+    e.preventDefault()
+    if (!term.trim()) return
+    navigate(`/search?q=${encodeURIComponent(term.trim())}`)
+    setMenuOpen(false)
+  }
+
   return (
       <div className="navbar-container">
         <div className="logo-container">
             <h1 className="logo">My News App</h1>
         </div>
-        <div className="nav-links-container">
-            <ul className="nav-links">
+
+        <button
+            className={`hamburger ${menuOpen ? 'open' : ''}`}
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}>
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div className={`nav-links-container ${menuOpen ? 'show' : ''}`}>
+            <ul className="nav-links" onClick={() => setMenuOpen(false)}>
                 <li>
                     <Link className='nav-link-active'
                         aria-current='page' to={`/general`}>
@@ -53,15 +75,15 @@ export default function NavBar() {
                         Science
                     </Link>
                 </li>
-                <div className="search-container">
-                    <li><input type="text" placeholder="Search..." />
-                    <button><Search4 size='17px' className='search-icon' /></button></li>
-                </div>
+                
+                <form className="search-container" onSubmit={handleSearch}>
+                    <li><input type="text" placeholder="Search..."
+                        value={term} onChange={(e) => setTerm(e.target.value)} />
+                    <button type="submit"><Search4 size='17px' className='search-icon' /></button></li>
+                </form>
             </ul>
-            
-
         </div>
-        
+
       </div>
   );
 }
