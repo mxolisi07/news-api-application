@@ -1,4 +1,5 @@
 import React from "react";
+import "./NewsItem.css"
 
 function NewsItem(props) {
 	let {

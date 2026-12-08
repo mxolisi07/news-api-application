@@ -22,9 +22,9 @@ function News() {
         const searchTerm = new URLSearchParams(location.search).get("q")
         const category = (location.pathname.split('/')[1] || "general").toLowerCase()
 
-        const url1 = searchTerm
-            ? `https://newsapi.org/v2/everything?q=${encodeURIComponent(searchTerm)}&language=en&sortBy=publishedAt&apiKey=8b40a1c50f7249f5ac122a35e0d6ffda`
-            : `https://newsapi.org/v2/top-headlines?category=${category}&language=en&apiKey=8b40a1c50f7249f5ac122a35e0d6ffda`
+        // const url1 = searchTerm
+        //     ? `https://newsapi.org/v2/everything?q=${encodeURIComponent(searchTerm)}&language=en&sortBy=publishedAt&apiKey=8b40a1c50f7249f5ac122a35e0d6ffda`
+        //     : `https://newsapi.org/v2/top-headlines?category=${category}&language=en&apiKey=8b40a1c50f7249f5ac122a35e0d6ffda`
         
         setPage(page + 1);
         let data = await fetch(url1);
