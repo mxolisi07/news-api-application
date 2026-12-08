@@ -2,6 +2,7 @@ import React from "react";
 import Navbar from './components/Navbar/Navbar'
 import News from "./components/News/News";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Footer from "./components/footer/Footer"
 
 function App() {
 	return (
@@ -24,6 +25,9 @@ function App() {
 							</div>
 						</div>
 					</div>
+
+					<Footer />
+
 				</BrowserRouter>
 			</div>
 		</>
