@@ -1,25 +1,12 @@
 import { React, useState, useEffect } from "react";
 import NewsItem from "./NewsItem";
 import InfiniteScroll from "react-infinite-scroll-component";
-import { useLocation, useParams } from "react-router";
+import { useLocation } from "react-router";
 
-function News(props) {
+function News() {
 	let [articles, setArticles] = useState([]);
 	let [totalResults, setTotalResults] = useState(0);
 	let [page, setPage] = useState(1);
-
-	let resultNews = async () => {
-
-		const date = new Date();
-		date.setDate(date.getDate() - 1)
-		const fiveDays = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`
-
-		const url = `https://newsapi.org/v2/everything?q=Apple&from=${fiveDays}&sortBy=popularity&language=en&apiKey=8b40a1c50f7249f5ac122a35e0d6ffda`;
-		let data = await fetch(url);
-		let parsedData = await data.json();
-		setArticles(parsedData.articles);
-		setTotalResults(parsedData.totalResults);
-	};
 
 	const location = useLocation()
 
@@ -34,11 +21,15 @@ function News(props) {
 		date.setDate(date.getDate() - 1)
 		const fiveDays = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`
 
-		const url1 = `https://newsapi.org/v2/everything?q=${location.pathname.split('/')[1] ?? "general"}&language=en&apiKey=8b40a1c50f7249f5ac122a35e0d6ffda`
+		const url1 = `https://newsapi.org/v2/top-headlines?q=${location.pathname.split('/')[1] === "" ?? "general"}&language=en&apiKey=8b40a1c50f7249f5ac122a35e0d6ffda`
+		
 		setPage(page + 1);
 		let data = await fetch(url1);
 		let parsedData = await data.json();
+		console.log(parsedData);
+		
 		setArticles(parsedData.articles);
+		setTotalResults(parsedData.totalResults)
 	};
 	console.log(location.pathname.split("/"));
 	
